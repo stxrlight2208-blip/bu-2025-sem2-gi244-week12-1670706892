@@ -22,7 +22,7 @@ public class GameManager : MonoBehaviour
     public Button easyButton;
     public Button mediumButton;
     public Button hardButton;
-
+    
     private int score;
     private bool isGameActive = true;
     private float spawnRate = 1.0f;
@@ -35,6 +35,7 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         StartGame();
+        scoreText.text = "Score: " + score;
     }
 
     void StartGame()
@@ -44,7 +45,23 @@ public class GameManager : MonoBehaviour
 
     IEnumerator SpawnTargets()
     {
+        while (isGameActive)
+        {
+            int index = Random.Range(0, targets.Count);
+            var prefab = targets[index];
+            Instantiate(prefab);
+            yield return new WaitForSeconds(spawnRate);
+        }
         yield return null;
+
+
+
+    }
+
+    public void UpdateScore(int UpdatedScore)
+    {
+        score += UpdatedScore;
+        scoreText.text = "Score: " + score;
     }
 }
 
